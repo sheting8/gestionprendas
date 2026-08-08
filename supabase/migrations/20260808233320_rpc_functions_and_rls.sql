@@ -88,9 +88,13 @@ begin
 end;
 $$;
 
-revoke execute on function asignar_item(text, text, text) from public;
-revoke execute on function devolver_item(text, text) from public;
-revoke execute on function dar_de_baja_item(text, text) from public;
+-- Supabase otorga EXECUTE a anon/authenticated/service_role por defecto en
+-- funciones nuevas del schema public (no solo a PUBLIC), así que hay que
+-- revocarlo explícitamente de anon o cualquiera con la anon key podría
+-- invocar estas RPCs sin sesión.
+revoke execute on function asignar_item(text, text, text) from public, anon;
+revoke execute on function devolver_item(text, text) from public, anon;
+revoke execute on function dar_de_baja_item(text, text) from public, anon;
 
 grant execute on function asignar_item(text, text, text) to authenticated;
 grant execute on function devolver_item(text, text) to authenticated;
