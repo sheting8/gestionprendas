@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Artefactos locales de `supabase start`, no son codigo del proyecto.
+    "supabase/.temp/**",
+    "supabase/.branches/**",
   ]),
 ]);
 

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { EstadoBadge } from "@/components/estado-badge";
 import { AsignarPrendaSheet } from "@/components/asignar-prenda-sheet";
 import { ItemAccionSheet } from "@/components/item-accion-sheet";
+import { ORDEN_FAMILIA, NOMBRE_FAMILIA } from "@/lib/familia";
 import type { EstadoItem, Familia } from "@/lib/types";
 
 interface ItemConPrenda {
@@ -16,14 +17,6 @@ interface ItemConPrenda {
   estado: EstadoItem;
   prendas_catalogo: { nombre_prenda: string; familia: Familia | null } | null;
 }
-
-const ORDEN_FAMILIA: Familia[] = ["EPP", "PRESENTACION", "OTROS"];
-
-const NOMBRE_FAMILIA: Record<string, string> = {
-  EPP: "EPP",
-  PRESENTACION: "Presentación",
-  OTROS: "Otros",
-};
 
 export default async function FichaVoluntarioPage({
   params,

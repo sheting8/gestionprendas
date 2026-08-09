@@ -49,17 +49,19 @@ export function AsignarPrendaSheet({ rut }: { rut: string }) {
     setError(null);
     const supabase = createClient();
 
-    const [{ data: prendas }, { data: itemsBodega }] = await Promise.all([
+    const [{ data: prendas }, { data: stockBodega }] = await Promise.all([
       supabase
         .from("prendas_catalogo")
         .select("cod_prenda, nombre_prenda")
         .order("nombre_prenda"),
-      supabase.from("items").select("cod_prenda").eq("estado", "BODEGA"),
+      // vista agregada (no trae todas las filas de items, que ya superan el
+      // limite de 1000 filas por respuesta de PostgREST)
+      supabase.from("stock_por_prenda").select("cod_prenda, cantidad").eq("estado", "BODEGA"),
     ]);
 
     const conteos = new Map<string, number>();
-    for (const it of itemsBodega ?? []) {
-      conteos.set(it.cod_prenda, (conteos.get(it.cod_prenda) ?? 0) + 1);
+    for (const fila of stockBodega ?? []) {
+      conteos.set(fila.cod_prenda, fila.cantidad);
     }
 
     const conStock = (prendas ?? [])
