@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { EstadoBadge } from "@/components/estado-badge";
+import { AsignarPrendaSheet } from "@/components/asignar-prenda-sheet";
 import type { EstadoItem, Familia } from "@/lib/types";
 
 interface ItemConPrenda {
@@ -78,9 +79,7 @@ export default async function FichaVoluntarioPage({
         )}
       </div>
 
-      <Button disabled className="w-full">
-        Asignar prenda
-      </Button>
+      <AsignarPrendaSheet rut={voluntario.rut} />
 
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground">Sin prendas a cargo.</p>
