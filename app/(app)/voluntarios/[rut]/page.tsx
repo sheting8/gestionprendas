@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { Button } from "@/components/ui/button";
 import { EstadoBadge } from "@/components/estado-badge";
 import { AsignarPrendaSheet } from "@/components/asignar-prenda-sheet";
+import { ItemAccionSheet } from "@/components/item-accion-sheet";
 import type { EstadoItem, Familia } from "@/lib/types";
 
 interface ItemConPrenda {
@@ -108,9 +108,15 @@ export default async function FichaVoluntarioPage({
                     </div>
                     <div className="flex items-center gap-2">
                       <EstadoBadge estado={item.estado} />
-                      <Button variant="outline" size="sm" disabled>
-                        Acción
-                      </Button>
+                      <ItemAccionSheet
+                        idActivo={item.id_activo}
+                        nombrePrenda={item.prendas_catalogo?.nombre_prenda ?? item.id_activo}
+                        subtitulo={
+                          [item.marca, item.modelo, item.talla, item.n_serie]
+                            .filter(Boolean)
+                            .join(" · ") || undefined
+                        }
+                      />
                     </div>
                   </div>
                 ))}
