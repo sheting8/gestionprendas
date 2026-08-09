@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, FileText } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { EstadoBadge } from "@/components/estado-badge";
 import { AsignarPrendaSheet } from "@/components/asignar-prenda-sheet";
 import { ItemAccionSheet } from "@/components/item-accion-sheet";
+import { buttonVariants } from "@/components/ui/button";
 import { ORDEN_FAMILIA, NOMBRE_FAMILIA } from "@/lib/familia";
+import { cn } from "@/lib/utils";
 import type { EstadoItem, Familia } from "@/lib/types";
 
 interface ItemConPrenda {
@@ -73,6 +75,27 @@ export default async function FichaVoluntarioPage({
       </div>
 
       <AsignarPrendaSheet rut={voluntario.rut} />
+
+      <div className="flex gap-2">
+        <a
+          href={`/api/actas/cargo/${voluntario.rut}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: "outline" }), "flex-1 gap-1.5")}
+        >
+          <FileText className="size-4" />
+          Acta de Cargo
+        </a>
+        <a
+          href={`/api/actas/movimientos?rut=${voluntario.rut}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: "outline" }), "flex-1 gap-1.5")}
+        >
+          <FileText className="size-4" />
+          Acta de Movimientos
+        </a>
+      </div>
 
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground">Sin prendas a cargo.</p>
